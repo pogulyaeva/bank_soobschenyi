@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Интерактивная библиотека сообщений</title>
+  <style>
+    :root {
+      --bg-page: #141e26;
+      --bg-card: #1c2c38;
+      --bg-input: #16232e;
+      --border-main: #2a3d4d;
+      --border-tab: #354a5b;
+      --accent-gold: #d9b98b;
+      --accent-gold-hover: #e5c99f;
+      --text-main: #e8eef3;
+      --text-secondary: #9eb0be;
+      --text-dark: #141e26;
+      --danger-bg: #3b1c1f;
+      --danger-border: #6e2f35;
+      --danger-text: #ffb4b4;
+      --success-bg: #1e4233;
+      --success-border: #2f6b52;
+      --success-text: #b7f5d8;
+      --radius-md: 10px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Шапка */
+    .app-header {
+      margin-bottom: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: -0.01em;
+    }
+
+    .app-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Поиск и управление */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1 1 240px;
+      min-width: 0;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-secondary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-secondary);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: #263948;
+      color: var(--text-main);
+      border: 1px solid var(--border-tab);
+      border-radius: 6px;
+      width: 24px;
+      height: 24px;
+      font-size: 0.75rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* Кнопки действий (строгий контраст на ПК и мобильных) */
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background-color: var(--accent-gold);
+      color: #141e26 !important;
+      -webkit-text-fill-color: #141e26;
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: 9px 15px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, transform 0.1s ease;
+      white-space: nowrap;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .btn-gold:hover {
+      background-color: var(--accent-gold-hover);
+      border-color: var(--accent-gold-hover);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-gold.is-copied {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text) !important;
+      -webkit-text-fill-color: var(--success-text);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-tab);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background-color: #233746;
+      border-color: var(--accent-gold);
+    }
+
+    .btn-outline-sm {
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn-danger-soft {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      border-radius: var(--radius-sm);
+      padding: 7px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-danger-soft:hover {
+      background-color: #4d2226;
+      color: #ffd0d0;
+    }
+
+    .btn-danger-solid {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #b53a44;
+      color: #ffffff;
+      border: 1px solid #cf4853;
+      border-radius: var(--radius-md);
+      padding: 9px 16px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-solid:hover {
+      background-color: #c9414c;
+    }
+
+    /* Вкладки */
+    .tabs-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-md);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      background-color: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-tab);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .tab-btn.active {
+      background-color: var(--accent-gold);
+      color: #141e26 !important;
+      -webkit-text-fill-color: #141e26;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .tab-count {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+    }
+
+    .tab-btn.active .tab-count {
+      background-color: rgba(20, 30, 38, 0.18);
+      color: #141e26;
+      -webkit-text-fill-color: #141e26;
+    }
+
+    .tab-btn.tab-add {
+      background-color: transparent;
+      border: 1px dashed rgba(217, 185, 139, 0.6);
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+
+    .tab-btn.tab-add:hover {
+      background-color: rgba(217, 185, 139, 0.1);
+      border-color: var(--accent-gold);
+    }
+
+    /* Заголовок раздела */
+    .section-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-main);
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-tab);
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Карточки сообщений (единый стиль, полоска слева 3px solid #d9b98b) */
+    .cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .msg-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      border-left: 3px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .card-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .card-header-content {
+      min-width: 0;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .card-tab-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: var(--accent-gold);
+      background-color: rgba(217, 185, 139, 0.12);
+      border: 1px solid rgba(217, 185, 139, 0.35);
+      padding: 1px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-preview {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .msg-card.is-open .card-preview {
+      display: none;
+    }
+
+    .chevron {
+      width: 18px;
+      height: 18px;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+
+    .msg-card.is-open .chevron {
+      transform: rotate(180deg);
+      color: var(--accent-gold);
+    }
+
+    /* Тело раскрытой карточки */
+    .card-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+    }
+
+    .msg-card.is-open .card-body {
+      display: block;
+    }
+
+    .card-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+      font-size: 0.94rem;
+      line-height: 1.6;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-main);
+      margin-bottom: 16px;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-actions-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Кнопка добавления внизу вкладки */
+    .inline-add-btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: var(--radius-md);
+      border: 1px dashed rgba(217, 185, 139, 0.5);
+      background-color: rgba(28, 44, 56, 0.55);
+      color: var(--accent-gold);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .inline-add-btn:hover {
+      background-color: rgba(217, 185, 139, 0.1);
+      border-color: var(--accent-gold);
+    }
+
+    /* Пустое состояние */
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      background-color: var(--bg-card);
+      border: 1px dashed var(--border-tab);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      display: none;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    .empty-state p {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    /* Подвал */
+    .app-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-main);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Модальные окна */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(5, 10, 15, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 560px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-tab);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .modal-box.modal-sm {
+      max-width: 400px;
+    }
+
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-main);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-close {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-tab);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .modal-close:hover {
+      border-color: var(--accent-gold);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-tab);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--accent-gold);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 160px;
+      line-height: 1.5;
+    }
+
+    .modal-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-main);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .confirm-text {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Уведомление */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #1f3344;
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      display: none;
+      z-index: 200;
+      max-width: calc(100% - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      display: block;
+    }
+
+    .hidden-input {
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 16px 12px 32px;
+      }
+      .tab-btn {
+        padding: 9px 12px;
+        font-size: 0.84rem;
+      }
+      .card-header {
+        padding: 13px 14px;
+      }
+      .card-body {
+        padding: 0 14px 14px 14px;
+      }
+      .card-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .card-actions-right {
+        justify-content: flex-end;
+      }
+      .btn-copy-full {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Шапка -->
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <h1 class="app-title">Интерактивная библиотека сообщений</h1>
+          <p class="app-subtitle">Возврат страховок и дополнительных услуг по кредитам</p>
+        </div>
+        <button id="btnAddMessage" type="button" class="btn-gold">
+          + Добавить сообщение
+        </button>
+      </div>
+
+      <div class="controls-bar">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input id="searchInput" class="search-input" type="text" placeholder="Поиск по всем вкладкам (заголовок или текст)...">
+          <button id="btnClearSearch" class="search-clear" type="button" title="Очистить поиск">✕</button>
+        </div>
+        <button id="btnToggleAll" type="button" class="btn-outline">Раскрыть все</button>
+      </div>
+    </header>
+
+    <!-- Вкладки -->
+    <nav id="tabsNav" class="tabs-nav" aria-label="Вкладки библиотеки"></nav>
+
+    <!-- Заголовок текущего раздела -->
+    <div class="section-meta">
+      <div class="section-title-group">
+        <h2 id="sectionTitle" class="section-title">Запросы в банк</h2>
+        <span id="countBadge" class="count-badge">0</span>
+      </div>
+    </div>
+
+    <!-- Список карточек -->
+    <main id="cardsList" class="cards-list"></main>
+
+    <!-- Кнопка добавления внизу вкладки -->
+    <button id="btnInlineAdd" type="button" class="inline-add-btn">
+      + Добавить сообщение
+    </button>
+
+    <!-- Пустое состояние -->
+    <div id="emptyState" class="empty-state">
+      <p id="emptyStateText">В этой вкладке пока нет сообщений</p>
+      <span style="font-size: 0.85rem;">Нажмите «+ Добавить сообщение», чтобы создать новый шаблон.</span>
+    </div>
+
+    <!-- Подвал -->
+    <footer class="app-footer">
+      <span>Все изменения автоматически сохраняются в браузере.</span>
+      <div class="footer-actions">
+        <button id="btnExport" type="button" class="btn-outline btn-outline-sm">Экспорт JSON</button>
+        <button id="btnImport" type="button" class="btn-outline btn-outline-sm">Импорт JSON</button>
+        <input id="fileImport" class="hidden-input" type="file" accept=".json">
+        <button id="btnReset" type="button" class="btn-danger-soft">Сбросить к исходным</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Модальное окно: добавление / редактирование сообщения -->
+  <div id="messageModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="messageModalTitle" class="modal-title">Новое сообщение</h3>
+        <button id="closeMessageModal" type="button" class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="messageForm">
+        <div class="modal-body">
+          <input id="editMsgId" type="hidden">
+          <div class="form-group">
+            <label class="form-label" for="msgTabSelect">Вкладка</label>
+            <select id="msgTabSelect" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msgTitleInput">Заголовок</label>
+            <input id="msgTitleInput" class="form-control" type="text" required placeholder="Введите заголовок сообщения">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="msgTextInput">Текст сообщения</label>
+            <textarea id="msgTextInput" class="form-control" required placeholder="Введите текст сообщения..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelMessageModal" type="button" class="btn-outline">Отмена</button>
+          <button type="submit" class="btn-gold">Сохранить</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно: новая вкладка -->
+  <div id="tabModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title">Новая вкладка</h3>
+        <button id="closeTabModal" type="button" class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <form id="tabForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="newTabNameInput">Название вкладки</label>
+            <input id="newTabNameInput" class="form-control" type="text" required placeholder="Например: Возражения">
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="cancelTabModal" type="button" class="btn-outline">Отмена</button>
+          <button type="submit" class="btn-gold">Создать</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Модальное окно: подтверждение -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box modal-sm">
+      <div class="modal-header">
+        <h3 id="confirmTitle" class="modal-title">Подтверждение</h3>
+        <button id="closeConfirmModal" type="button" class="modal-close" aria-label="Закрыть">✕</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmText" class="confirm-text"></p>
+      </div>
+      <div class="modal-footer">
+        <button id="cancelConfirm" type="button" class="btn-outline">Отмена</button>
+        <button id="okConfirm" type="button" class="btn-danger-solid">Подтвердить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast уведомление -->
+  <div id="toast" class="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'insurance_templates_v3';
+
+      const DEFAULT_DATA = {
+        tabs: [
+          { id: 'bank', name: 'Запросы в банк' },
+          { id: 'refusals', name: 'Отказы' },
+          { id: 'conditions', name: 'Условия и пояснения' },
+          { id: 'touchpoints', name: 'Касания и дожим' }
+        ],
+        messages: [
+          // === ВКЛАДКА 1: Запросы в банк ===
+          {
+            id: 'm1',
+            tabId: 'bank',
+            title: 'Запрос договора и выписки в чат банка',
+            text: `Чтобы узнать точную сумму к возврату, важно изучить договор с банком.
+
+Запросить его можно прямо в приложении.
+
+Напишите в чат банка:
+
+«Здравствуйте, прошу отправить кредитный и страховой договор по кредиту от [впишите дату получения кредита], со всеми документами мне на почту, в том числе полис-оферту, КИДы и заявление о получении кредита, а также Выписку по движению средств по счету кредита за все время пользования».`
+          },
+          {
+            id: 'm2',
+            tabId: 'bank',
+            title: 'Запрос в чат банка про допуслуги и суммы (с номером договора)',
+            text: `Напишите, пожалуйста, прямо в чате, какие дополнительные платные услуги и договоры страхования были подключены и оформлены при заключении кредитного договора № 16777660530 от 09.08.2026, а также сколько суммарно мною было уплачено денежных средств за все дополнительные платные услуги и страховки по кредиту.`
+          },
+          {
+            id: 'm3',
+            tabId: 'bank',
+            title: 'Уточнить у оператора влияние страховки на ставку',
+            text: `Татьяна, давайте всё-таки дополнительно уточним один важный момент непосредственно в банке.
+
+Зайдите, пожалуйста, в приложение банка, откройте чат поддержки и попросите подключить живого специалиста. Бот может не понять наш вопрос, поэтому дождитесь оператора.
+
+Уточните у него, влияют ли подключённые страховки на процентную ставку по вашему кредиту и изменится ли ставка, если от них отказаться.
+
+По документам, которые мы посмотрели, страховки, судя по всему, на ставку не влияют, но нам важно получить официальное подтверждение банка.
+
+Если специалист подтвердит, что ставка не изменится, пришлите мне, пожалуйста, скриншот вашей переписки с ним. Это поможет юристам принять дальнейшее решение. 😊`
+          },
+          {
+            id: 'm4',
+            tabId: 'bank',
+            title: 'Запрос суммы списаний в разрезе по каждой страховке',
+            text: `Прошу написать здесь, прямо в чате, сколько всего денежных средств было уплачено мной по договору №  за страхование и дополнительные услуги за весь период его действия. Прошу указать суммы в разрезе по каждой страховке.`
+          },
+          {
+            id: 'm5',
+            tabId: 'bank',
+            title: 'Запрос полных копий документов в PDF на почту',
+            text: `Прошу направить на мою электронную почту в формате PDF полные копии следующих документов по каждому кредиту:
+
+индивидуальные условия кредитования;
+
+анкета заёмщика;
+
+заявление (заявка) на получение кредита;
+
+выписка о движении денежных средств по кредитному договору за весь период его действия с отражением всех списаний, в том числе за страховки и дополнительные услуги.`
+          },
+
+          // === ВКЛАДКА 2: Отказы ===
+          {
+            id: 'm6',
+            tabId: 'refusals',
+            title: 'Отказ по срокам (более 3 лет)',
+            text: `К сожалению, ваш кредит не подходит под наши критерии по срокам. Мы работаем с договорами, с момента заключения которых прошло не более трёх лет. Ваш договор оформлен в феврале 2023 года, поэтому этот период уже истёк и взять его в работу мы не сможем.`
+          },
+          {
+            id: 'm7',
+            tabId: 'refusals',
+            title: 'Отказ по сумме кредита (менее 200 000 ₽)',
+            text: `К сожалению, ваш кредит не подходит по сумме — мы рассматриваем кредиты от 200 000 ₽. При меньшей сумме возврат экономически невыгоден, поэтому взять его в работу не сможем. Надеемся на понимание!`
+          },
+          {
+            id: 'm8',
+            tabId: 'refusals',
+            title: 'Отказ по небольшой сумме возврата (менее 50 000 ₽)',
+            text: `Даниил, поясню. Мы берём в работу дела, где предполагаемая сумма возврата составляет не менее 50 000 рублей. У вас списания примерно по 370 рублей, поэтому набрать такую сумму, скорее всего, не получится.
+
+В первые 14–30 дней после оформления кредита от страховки можно было отказаться напрямую через банк. Сейчас возврат возможен только при наличии соответствующих правовых оснований, в том числе с помощью юристов.
+
+К сожалению, с такими небольшими суммами мы не работаем, поскольку юридические расходы могут оказаться несоразмерны сумме возврата. В итоге это будет невыгодно прежде всего вам.
+
+Поэтому не хочу создавать у вас ложных ожиданий. К сожалению, взять ваш случай в работу не сможем.`
+          },
+          {
+            id: 'm9',
+            tabId: 'refusals',
+            title: 'Не наш профиль (региональные выплаты)',
+            text: `Диана, здравствуйте! 😊 Похоже, произошло небольшое недопонимание. Вы перешли по рекламе нашего партнёра, который, вероятно, занимается вопросами региональных выплат. Но это отдельное направление, мы такими выплатами не занимаемся.
+
+Наша специализация - возврат страховок и дополнительных услуг по кредитам.
+
+Отправляю вам памятку с нашими условиями, чтобы вы могли посмотреть, с какими кредитами мы работаем. Спасибо за понимание! 🌷`
+          },
+          {
+            id: 'm10',
+            tabId: 'refusals',
+            title: 'Отказ по кредитам ИП и юрлиц',
+            text: `К сожалению, ваш кредит не подходит под наши критерии. Мы работаем только с кредитами, оформленными на физических лиц для личных нужд. Кредиты, оформленные на ИП или юридические лица, мы не берём в работу.
+
+Это связано с особенностями правового регулирования и судебной практики. При оформлении кредитов для предпринимательской деятельности предполагается, что заёмщик обладает определённым уровнем финансовой и юридической грамотности. Поэтому доказать факт навязывания дополнительных услуг в таких случаях значительно сложнее.
+
+Не хотелось бы создавать у вас ложных ожиданий, поэтому, к сожалению, по этому договору помочь не сможем. Спасибо за понимание!`
+          },
+
+          // === ВКЛАДКА 3: Условия и пояснения ===
+          {
+            id: 'm11',
+            tabId: 'conditions',
+            title: 'Стоимость услуг и работа по постоплате',
+            text: `Стоимость зависит от объёма и сложности работы. Поэтому сначала изучаем документы, определяем, что и сколько можно вернуть. Возможно, возвращать будет нечего.
+
+После проверки я озвучу условия и стоимость услуг.
+
+Работаем только по постоплате: сначала вы получаете деньги, затем оплачиваете наши услуги. Все суммы и условия будут известны вам заранее, ещё до начала сотрудничества. 😊`
+          },
+          {
+            id: 'm12',
+            tabId: 'conditions',
+            title: 'Действующие кредиты, сроки и исключения (Сбербанк, ВТБ)',
+            text: `Да, конечно, с действующими кредитами работаем. Но важно учитывать банк и дату заключения кредитного договора.
+
+Сейчас мы принимаем на рассмотрение договоры, оформленные не ранее января 2024 года, поскольку ориентируемся на трёхлетний срок обращения за возвратом страховок.
+
+По договорам за 2023 год можем индивидуально рассмотреть Альфа-Банк, но без гарантий, поскольку времени осталось очень мало.
+
+Есть два исключения:
+- Сбербанк - не работаем.
+- ВТБ - работаем только с закрытыми, в том числе досрочно закрытыми кредитами. В этом банке страхование привязано к процентной ставке, поэтому возвращать страховку по действующему кредиту экономически невыгодно.
+
+Подскажите, в каких банках и в каком году вы оформляли кредиты? Посмотрим, с чем можем поработать`
+          },
+          {
+            id: 'm13',
+            tabId: 'conditions',
+            title: 'Сбор информации по каждому кредиту отдельно',
+            text: `Мне нужна информация по каждому кредиту отдельно. Пожалуйста, по каждому кредиту напишите отдельное сообщение, указав:
+
+1. Название банка.
+2. Тип кредита (потребительский, автокредит, под залог недвижимости или автомобиля).
+3. Дату оформления кредита.
+4. Первоначальную сумму кредита.
+5. Статус кредита (действующий, закрытый, закрытый досрочно).
+6. Наличие просрочек или арестов.
+
+По кредитным картам также укажите отдельно название банка, год оформления и размер кредитного лимита.
+
+Пожалуйста, пройдитесь по всем пунктам, чтобы мы могли оценить каждый кредит и определить, с каким из них сможем работать.`
+          },
+          {
+            id: 'm14',
+            tabId: 'conditions',
+            title: 'Почему 50% (сравнение с юристами за 20–30%)',
+            text: `Смотрите, здесь важно учитывать не только стоимость услуг, но и то, что вы за неё получаете.
+
+Вам достаточно передать документы юристу. Всю дальнейшую работу наши специалисты берут на себя: подготовку заявлений, обращения в банки и сопровождение всей процедуры возврата. Вам не нужно никуда ходить и самостоятельно заниматься этими вопросами. И только после того, как деньги поступят вам на счёт, вы оплачиваете наши услуги в размере 50% от возвращённой суммы.
+
+Да, на рынке есть юристы, которые работают и за 20%, и за 30%. Но важно сравнивать не только процент вознаграждения, а конечную сумму возврата и объём работы, которую юристы берут на себя. К нам неоднократно обращались клиенты после сотрудничества с другими специалистами, когда возвращённая сумма оказывалась значительно меньше ожидаемой.
+
+Мы работаем в узкой нише, специализируемся именно на возврате кредитных страховок, хорошо знаем специфику этой работы и понимаем, за какие случаи стоит браться, а за какие нет.
+
+Наши условия абсолютно прозрачны. Мы заранее обсуждаем перспективы возврата, сроки и стоимость услуг. Никаких предоплат. А решение о сотрудничестве, конечно, всегда остаётся за вами.`
+          },
+          {
+            id: 'm15',
+            tabId: 'conditions',
+            title: 'Не тороплю, проверка компании по реестрам',
+            text: `Конечно, я вас совершенно не тороплю. Спокойно ознакомьтесь с договором, посмотрите информацию о нашей компании, при желании проверьте нас по открытым реестрам. Мы работаем официально и открыто, поэтому вся необходимая информация доступна для проверки.
+
+Для нас главное, чтобы вы чувствовали себя уверенно, понимали условия сотрудничества и принимали решение спокойно, без каких-либо сомнений. 😊`
+          },
+
+          // === ВКЛАДКА 4: Касания и дожим ===
+          {
+            id: 'm16',
+            tabId: 'touchpoints',
+            title: 'Повторное касание и сбор базовых данных (Светлана)',
+            text: `Светлана, добрый день! 😊 Не получила от вас ответа. Возможно, вчера вас отвлекли дела, и вы потеряли наш диалог.
+
+Подскажите, пожалуйста, вопрос возврата страховки по вашему кредиту для вас по-прежнему актуален?
+
+Сейчас по некоторым банкам возможности возврата стали более ограниченными, поэтому лучше заранее проверить условия вашего договора и понять, какие варианты доступны именно в вашем случае.
+
+Чтобы я могла предварительно оценить ситуацию, напишите, пожалуйста:
+- название банка и год оформления кредита;
+- сумму кредита;
+- кредит ещё действующий или уже закрыт;
+- есть ли сейчас просрочки или аресты счетов?
+
+Посмотрим вашу ситуацию и разберёмся, есть ли возможность вернуть деньги. 😊`
+          },
+          {
+            id: 'm17',
+            tabId: 'touchpoints',
+            title: 'Касание по договору на рабочем столе (Павел)',
+            text: `Добрый вечер, Павел 🌙🎄. Как ваши дела? Удалось ли с договором ознакомиться? 
+
+Просто у меня на рабочем столе висит Ваш договор и я не знаю что делать- запускать в работу или нет`
+          },
+          {
+            id: 'm18',
+            tabId: 'touchpoints',
+            title: 'Про самостоятельный возврат и отказ банка',
+            text: `К сожалению вам отказано в возврате страховки - такие сообщения чаще всего получают люди, которые самостоятельно пытаются вернуть страховку. 
+
+Давайте не будем затягивать , и поработаем с нами, что бы вы получили свои денежные средства и забрали страховку, которую вам навязал банк ) 
+
+Работаем ?`
+          },
+          {
+            id: 'm19',
+            tabId: 'touchpoints',
+            title: 'Лёгкое касание с юмором (Ольга)',
+            text: `Ольга, доброе утро! Если дела взяли вас в заложники, моргните, пожалуйста! 😄 Можно просто смайликом.
+
+А если серьёзно, подскажите, вопрос с возвратом страховок для вас ещё актуален? Продолжаем собирать документы и двигаться дальше или пока решили отложить? Хочу понимать, как нам лучше действовать. 😊`
+          },
+          {
+            id: 'm20',
+            tabId: 'touchpoints',
+            title: 'Другие кредиты и реферальная программа (5%)',
+            text: `Возможно, у вас есть другие кредиты, подходящие под наши критерии, например потребительский или автокредит. Можем проверить и их.
+
+А ещё такие кредиты могут быть у ваших близких или знакомых. Просто поделитесь с ними моим контактом.
+
+У нас действует реферальная программа: если по вашей рекомендации мы возвращаем человеку деньги, вы получаете 5% от суммы возврата. Например, при возврате 100 000 ₽ ваш бонус составит 5 000 ₽, при 300 000 ₽ - 15 000 ₽.
+
+Так что даже если по вашему кредиту помочь не удалось, возможность помочь близким и получить приятный бонус остаётся! 😊`
+          }
+        ]
+      };
+
+      let state = loadState();
+      let activeTabId = state.tabs[0] ? state.tabs[0].id : null;
+      let searchQuery = '';
+      let openIds = new Set();
+      let confirmAction = null;
+      let toastTimer = null;
+
+      // Элементы DOM
+      const tabsNav = document.getElementById('tabsNav');
+      const sectionTitle = document.getElementById('sectionTitle');
+      const countBadge = document.getElementById('countBadge');
+      const cardsList = document.getElementById('cardsList');
+      const emptyState = document.getElementById('emptyState');
+      const emptyStateText = document.getElementById('emptyStateText');
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      const btnToggleAll = document.getElementById('btnToggleAll');
+      const btnInlineAdd = document.getElementById('btnInlineAdd');
+
+      const messageModal = document.getElementById('messageModal');
+      const messageModalTitle = document.getElementById('messageModalTitle');
+      const messageForm = document.getElementById('messageForm');
+      const editMsgId = document.getElementById('editMsgId');
+      const msgTabSelect = document.getElementById('msgTabSelect');
+      const msgTitleInput = document.getElementById('msgTitleInput');
+      const msgTextInput = document.getElementById('msgTextInput');
+
+      const tabModal = document.getElementById('tabModal');
+      const tabForm = document.getElementById('tabForm');
+      const newTabNameInput = document.getElementById('newTabNameInput');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmText = document.getElementById('confirmText');
+
+      const fileImport = document.getElementById('fileImport');
+      const toastEl = document.getElementById('toast');
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.tabs) && Array.isArray(parsed.messages)) {
+              return parsed;
+            }
+          }
+        } catch (err) {
+          console.error('Ошибка чтения localStorage:', err);
+        }
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Не удалось сохранить данные в браузере');
+        }
+      }
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+      }
+
+      function getTabName(tabId) {
+        const tab = state.tabs.find(t => t.id === tabId);
+        return tab ? tab.name : 'Без вкладки';
+      }
+
+      function getTabCount(tabId) {
+        return state.messages.filter(m => m.tabId === tabId).length;
+      }
+
+      function showToast(text) {
+        toastEl.textContent = text;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+      }
+
+      function copyText(text, btn) {
+        const onSuccess = () => {
+          btn.classList.add('is-copied');
+          btn.textContent = 'Скопировано ✓';
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            btn.textContent = 'Копировать текст';
+          }, 1500);
+        };
+
+        const fallbackCopy = () => {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (e) {
+            ok = false;
+          }
+          document.body.removeChild(ta);
+          if (ok) {
+            onSuccess();
+          } else {
+            showToast('Не удалось скопировать текст');
+          }
+        };
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(onSuccess).catch(fallbackCopy);
+        } else {
+          fallbackCopy();
+        }
+      }
+
+      function getFilteredMessages() {
+        const q = searchQuery.trim().toLowerCase();
+        if (q) {
+          return state.messages.filter(m =>
+            m.title.toLowerCase().includes(q) ||
+            m.text.toLowerCase().includes(q)
+          );
+        }
+        return state.messages.filter(m => m.tabId === activeTabId);
+      }
+
+      function updateToggleAllLabel(items) {
+        if (items.length === 0) {
+          btnToggleAll.textContent = 'Раскрыть все';
+          return;
+        }
+        const allOpen = items.every(m => openIds.has(m.id));
+        btnToggleAll.textContent = allOpen ? 'Свернуть все' : 'Раскрыть все';
+      }
+
+      function createChevronSvg() {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('class', 'chevron');
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'none');
+        svg.setAttribute('stroke', 'currentColor');
+        svg.setAttribute('stroke-width', '2.2');
+        svg.setAttribute('stroke-linecap', 'round');
+        svg.setAttribute('stroke-linejoin', 'round');
+        const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
+        poly.setAttribute('points', '6 9 12 15 18 9');
+        svg.appendChild(poly);
+        return svg;
+      }
+
+      function renderTabs() {
+        tabsNav.innerHTML = '';
+
+        state.tabs.forEach(tab => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tab-btn' + (tab.id === activeTabId && !searchQuery.trim() ? ' active' : '');
+
+          const nameSpan = document.createElement('span');
+          nameSpan.textContent = tab.name;
+
+          const countSpan = document.createElement('span');
+          countSpan.className = 'tab-count';
+          countSpan.textContent = String(getTabCount(tab.id));
+
+          btn.appendChild(nameSpan);
+          btn.appendChild(countSpan);
+
+          btn.addEventListener('click', () => {
+            activeTabId = tab.id;
+            if (searchQuery) {
+              searchQuery = '';
+              searchInput.value = '';
+              btnClearSearch.classList.remove('visible');
+            }
+            render();
+          });
+
+          tabsNav.appendChild(btn);
+        });
+
+        const addBtn = document.createElement('button');
+        addBtn.type = 'button';
+        addBtn.className = 'tab-btn tab-add';
+        addBtn.textContent = '+ Вкладка';
+        addBtn.addEventListener('click', () => {
+          newTabNameInput.value = '';
+          tabModal.classList.add('open');
+          setTimeout(() => newTabNameInput.focus(), 40);
+        });
+        tabsNav.appendChild(addBtn);
+      }
+
+      function renderCards() {
+        const items = getFilteredMessages();
+        const isSearching = Boolean(searchQuery.trim());
+
+        sectionTitle.textContent = isSearching ? 'Результаты поиска' : getTabName(activeTabId);
+        countBadge.textContent = String(items.length);
+        updateToggleAllLabel(items);
+
+        cardsList.innerHTML = '';
+
+        if (items.length === 0) {
+          emptyState.classList.add('visible');
+          emptyStateText.textContent = isSearching
+            ? 'По вашему запросу ничего не найдено'
+            : 'В этой вкладке пока нет сообщений';
+          return;
+        }
+
+        emptyState.classList.remove('visible');
+
+        items.forEach(msg => {
+          const isOpen = openIds.has(msg.id);
+
+          const card = document.createElement('article');
+          card.className = 'msg-card' + (isOpen ? ' is-open' : '');
+
+          // Шапка аккордеона
+          const headerBtn = document.createElement('button');
+          headerBtn.type = 'button';
+          headerBtn.className = 'card-header';
+          headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+
+          const headerContent = document.createElement('div');
+          headerContent.className = 'card-header-content';
+
+          const titleRow = document.createElement('div');
+          titleRow.className = 'card-title-row';
+
+          const titleEl = document.createElement('span');
+          titleEl.className = 'card-title';
+          titleEl.textContent = msg.title;
+          titleRow.appendChild(titleEl);
+
+          if (isSearching) {
+            const tagEl = document.createElement('span');
+            tagEl.className = 'card-tab-tag';
+            tagEl.textContent = getTabName(msg.tabId);
+            titleRow.appendChild(tagEl);
+          }
+
+          const previewEl = document.createElement('div');
+          previewEl.className = 'card-preview';
+          previewEl.textContent = msg.text.replace(/\s+/g, ' ').trim();
+
+          headerContent.appendChild(titleRow);
+          headerContent.appendChild(previewEl);
+
+          headerBtn.appendChild(headerContent);
+          headerBtn.appendChild(createChevronSvg());
+
+          headerBtn.addEventListener('click', () => {
+            if (openIds.has(msg.id)) {
+              openIds.delete(msg.id);
+              card.classList.remove('is-open');
+              headerBtn.setAttribute('aria-expanded', 'false');
+            } else {
+              openIds.add(msg.id);
+              card.classList.add('is-open');
+              headerBtn.setAttribute('aria-expanded', 'true');
+            }
+            updateToggleAllLabel(items);
+          });
+
+          // Тело карточки
+          const bodyEl = document.createElement('div');
+          bodyEl.className = 'card-body';
+
+          const textEl = document.createElement('div');
+          textEl.className = 'card-text';
+          textEl.textContent = msg.text;
+
+          const actionsEl = document.createElement('div');
+          actionsEl.className = 'card-actions';
+
+          const copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'btn-gold btn-copy-full';
+          copyBtn.textContent = 'Копировать текст';
+          copyBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            copyText(msg.text, copyBtn);
+          });
+
+          const actionsRight = document.createElement('div');
+          actionsRight.className = 'card-actions-right';
+
+          const editBtn = document.createElement('button');
+          editBtn.type = 'button';
+          editBtn.className = 'btn-outline btn-outline-sm';
+          editBtn.textContent = 'Редактировать';
+          editBtn.addEventListener('click', () => openEditModal(msg));
+
+          const deleteBtn = document.createElement('button');
+          deleteBtn.type = 'button';
+          deleteBtn.className = 'btn-danger-soft';
+          deleteBtn.textContent = 'Удалить';
+          deleteBtn.addEventListener('click', () => {
+            openConfirm(
+              'Удалить сообщение?',
+              `Шаблон «${msg.title}» будет удалён без возможности восстановления.`,
+              () => {
+                state.messages = state.messages.filter(m => m.id !== msg.id);
+                openIds.delete(msg.id);
+                saveState();
+                render();
+                showToast('Сообщение удалено');
+              }
+            );
+          });
+
+          actionsRight.appendChild(editBtn);
+          actionsRight.appendChild(deleteBtn);
+
+          actionsEl.appendChild(copyBtn);
+          actionsEl.appendChild(actionsRight);
+
+          bodyEl.appendChild(textEl);
+          bodyEl.appendChild(actionsEl);
+
+          card.appendChild(headerBtn);
+          card.appendChild(bodyEl);
+
+          cardsList.appendChild(card);
+        });
+      }
+
+      function render() {
+        renderTabs();
+        renderCards();
+        btnInlineAdd.style.display = searchQuery.trim() ? 'none' : 'flex';
+      }
+
+      function fillTabSelect(selectedId) {
+        msgTabSelect.innerHTML = '';
+        state.tabs.forEach(tab => {
+          const opt = document.createElement('option');
+          opt.value = tab.id;
+          opt.textContent = tab.name;
+          if (tab.id === selectedId) opt.selected = true;
+          msgTabSelect.appendChild(opt);
+        });
+      }
+
+      function openEditModal(msg) {
+        messageModalTitle.textContent = 'Редактировать сообщение';
+        editMsgId.value = msg.id;
+        fillTabSelect(msg.tabId);
+        msgTitleInput.value = msg.title;
+        msgTextInput.value = msg.text;
+        messageModal.classList.add('open');
+        setTimeout(() => msgTitleInput.focus(), 40);
+      }
+
+      function openAddModal() {
+        messageModalTitle.textContent = 'Новое сообщение';
+        editMsgId.value = '';
+        fillTabSelect(activeTabId || (state.tabs[0] && state.tabs[0].id));
+        msgTitleInput.value = '';
+        msgTextInput.value = '';
+        messageModal.classList.add('open');
+        setTimeout(() => msgTitleInput.focus(), 40);
+      }
+
+      document.getElementById('btnAddMessage').addEventListener('click', openAddModal);
+      btnInlineAdd.addEventListener('click', openAddModal);
+
+      function closeMessageModal() {
+        messageModal.classList.remove('open');
+      }
+
+      document.getElementById('closeMessageModal').addEventListener('click', closeMessageModal);
+      document.getElementById('cancelMessageModal').addEventListener('click', closeMessageModal);
+
+      messageForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = editMsgId.value;
+        const tabId = msgTabSelect.value;
+        const title = msgTitleInput.value.trim();
+        const text = msgTextInput.value;
+
+        if (!title || !text.trim()) return;
+
+        if (id) {
+          const idx = state.messages.findIndex(m => m.id === id);
+          if (idx !== -1) {
+            state.messages[idx] = { ...state.messages[idx], tabId, title, text };
+          }
+          showToast('Изменения сохранены');
+        } else {
+          const newId = uid('msg');
+          state.messages.push({ id: newId, tabId, title, text });
+          activeTabId = tabId;
+          openIds.add(newId);
+          showToast('Сообщение добавлено');
+        }
+
+        saveState();
+        closeMessageModal();
+        render();
+      });
+
+      // Новая вкладка
+      function closeTabModal() {
+        tabModal.classList.remove('open');
+      }
+
+      document.getElementById('closeTabModal').addEventListener('click', closeTabModal);
+      document.getElementById('cancelTabModal').addEventListener('click', closeTabModal);
+
+      tabForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = newTabNameInput.value.trim();
+        if (!name) return;
+
+        const newTab = { id: uid('tab'), name };
+        state.tabs.push(newTab);
+        activeTabId = newTab.id;
+        searchQuery = '';
+        searchInput.value = '';
+        btnClearSearch.classList.remove('visible');
+        saveState();
+        closeTabModal();
+        render();
+        showToast('Вкладка создана');
+      });
+
+      // Подтверждение
+      function openConfirm(title, text, onOk) {
+        confirmTitle.textContent = title;
+        confirmText.textContent = text;
+        confirmAction = onOk;
+        confirmModal.classList.add('open');
+      }
+
+      function closeConfirm() {
+        confirmModal.classList.remove('open');
+        confirmAction = null;
+      }
+
+      document.getElementById('closeConfirmModal').addEventListener('click', closeConfirm);
+      document.getElementById('cancelConfirm').addEventListener('click', closeConfirm);
+      document.getElementById('okConfirm').addEventListener('click', () => {
+        if (typeof confirmAction === 'function') confirmAction();
+        closeConfirm();
+      });
+
+      // Раскрыть / свернуть все
+      btnToggleAll.addEventListener('click', () => {
+        const items = getFilteredMessages();
+        const allOpen = items.length > 0 && items.every(m => openIds.has(m.id));
+        if (allOpen) {
+          items.forEach(m => openIds.delete(m.id));
+        } else {
+          items.forEach(m => openIds.add(m.id));
+        }
+        renderCards();
+      });
+
+      // Поиск
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        btnClearSearch.classList.toggle('visible', Boolean(searchQuery));
+        render();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        btnClearSearch.classList.remove('visible');
+        render();
+      });
+
+      // Экспорт JSON
+      document.getElementById('btnExport').addEventListener('click', () => {
+        try {
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'insurance_templates.json';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          showToast('База экспортирована в JSON');
+        } catch (err) {
+          showToast('Ошибка при экспорте');
+        }
+      });
+
+      // Импорт JSON
+      document.getElementById('btnImport').addEventListener('click', () => {
+        fileImport.value = '';
+        fileImport.click();
+      });
+
+      fileImport.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.tabs) || !Array.isArray(parsed.messages)) {
+              showToast('Неверный формат файла JSON');
+              return;
+            }
+            state = parsed;
+            activeTabId = state.tabs[0] ? state.tabs[0].id : null;
+            openIds.clear();
+            saveState();
+            render();
+            showToast('База успешно импортирована');
+          } catch (err) {
+            showToast('Не удалось прочитать JSON');
+          }
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // Сброс к исходным
+      document.getElementById('btnReset').addEventListener('click', () => {
+        openConfirm(
+          'Сбросить к исходным?',
+          'Все ваши правки и добавленные шаблоны будут заменены на исходный набор из 20 сообщений.',
+          () => {
+            state = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            activeTabId = state.tabs[0].id;
+            openIds.clear();
+            searchQuery = '';
+            searchInput.value = '';
+            btnClearSearch.classList.remove('visible');
+            saveState();
+            render();
+            showToast('Исходные сообщения восстановлены');
+          }
+        );
+      });
+
+      // Закрытие модалок по клику на фон
+      [messageModal, tabModal, confirmModal].forEach(modal => {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

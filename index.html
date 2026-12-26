@@ -8,23 +8,23 @@
     :root {
       --bg-page: #141e26;
       --bg-card: #1c2c38;
-      --bg-input: #16232e;
+      --bg-hover: #233645;
       --border-main: #2a3d4d;
-      --border-tab: #354a5b;
       --accent-gold: #d9b98b;
-      --accent-gold-hover: #e5c99f;
-      --text-main: #e8eef3;
-      --text-secondary: #9eb0be;
+      --accent-gold-hover: #e5ca9f;
+      --text-main: #e6edf3;
+      --text-secondary: #8b9bb4;
       --text-dark: #141e26;
-      --danger-bg: #3b1c1f;
-      --danger-border: #6e2f35;
-      --danger-text: #ffb4b4;
-      --success-bg: #1e4233;
-      --success-border: #2f6b52;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --danger-bg-hover: rgba(239, 68, 68, 0.22);
+      --danger-border: rgba(239, 68, 68, 0.35);
+      --danger-text: #fca5a5;
+      --success-bg: #1c4532;
+      --success-border: #2f7a57;
       --success-text: #b7f5d8;
       --radius-md: 10px;
       --radius-sm: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     }
 
     * {
@@ -52,7 +52,7 @@
       width: 100%;
       max-width: 980px;
       margin: 0 auto;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 44px;
     }
 
     /* Шапка */
@@ -134,9 +134,10 @@
       right: 8px;
       top: 50%;
       transform: translateY(-50%);
-      background-color: #263948;
-      color: var(--text-main);
-      border: 1px solid var(--border-tab);
+      background-color: var(--bg-hover);
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main);
+      border: 1px solid var(--border-main);
       border-radius: 6px;
       width: 24px;
       height: 24px;
@@ -151,7 +152,7 @@
       display: flex;
     }
 
-    /* Кнопки действий (строгий контраст на ПК и мобильных) */
+    /* Кнопки (строгий контраст на ПК и мобильных) */
     .btn-gold {
       display: inline-flex;
       align-items: center;
@@ -166,37 +167,43 @@
       font-size: 0.88rem;
       font-weight: 700;
       cursor: pointer;
-      text-decoration: none;
       transition: background-color 0.15s ease, transform 0.1s ease;
       white-space: nowrap;
       appearance: none;
       -webkit-appearance: none;
     }
 
-    .btn-gold:hover {
+    .btn-gold:hover,
+    .btn-gold:active,
+    .btn-gold:focus {
       background-color: var(--accent-gold-hover);
       border-color: var(--accent-gold-hover);
+      color: #141e26 !important;
+      -webkit-text-fill-color: #141e26;
     }
 
     .btn-gold:active {
       transform: scale(0.98);
     }
 
-    .btn-gold.is-copied {
+    .btn-gold.is-copied,
+    .btn-gold.is-copied:hover,
+    .btn-gold.is-copied:focus {
       background-color: var(--success-bg);
       border-color: var(--success-border);
       color: var(--success-text) !important;
       -webkit-text-fill-color: var(--success-text);
     }
 
-    .btn-outline {
+    .btn-secondary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-tab);
+      color: #e6edf3 !important;
+      -webkit-text-fill-color: #e6edf3;
+      border: 1px solid var(--border-main);
       border-radius: var(--radius-md);
       padding: 9px 14px;
       font-size: 0.86rem;
@@ -204,26 +211,33 @@
       cursor: pointer;
       transition: background-color 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
-    .btn-outline:hover {
-      background-color: #233746;
+    .btn-secondary:hover,
+    .btn-secondary:active,
+    .btn-secondary:focus {
+      background-color: var(--bg-hover);
       border-color: var(--accent-gold);
+      color: #e6edf3 !important;
+      -webkit-text-fill-color: #e6edf3;
     }
 
-    .btn-outline-sm {
+    .btn-sm {
       padding: 7px 12px;
       font-size: 0.82rem;
       border-radius: var(--radius-sm);
     }
 
-    .btn-danger-soft {
+    .btn-danger {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       background-color: var(--danger-bg);
-      color: var(--danger-text);
+      color: #fca5a5 !important;
+      -webkit-text-fill-color: #fca5a5;
       border: 1px solid var(--danger-border);
       border-radius: var(--radius-sm);
       padding: 7px 12px;
@@ -232,29 +246,38 @@
       cursor: pointer;
       transition: background-color 0.15s ease;
       white-space: nowrap;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
-    .btn-danger-soft:hover {
-      background-color: #4d2226;
-      color: #ffd0d0;
+    .btn-danger:hover,
+    .btn-danger:active,
+    .btn-danger:focus {
+      background-color: var(--danger-bg-hover);
+      color: #fecaca !important;
+      -webkit-text-fill-color: #fecaca;
     }
 
-    .btn-danger-solid {
+    /* Ручка перетаскивания ⋮⋮ */
+    .drag-handle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: #b53a44;
-      color: #ffffff;
-      border: 1px solid #cf4853;
-      border-radius: var(--radius-md);
-      padding: 9px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
+      color: var(--text-secondary);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      flex-shrink: 0;
+      transition: color 0.15s ease, background-color 0.15s ease;
     }
 
-    .btn-danger-solid:hover {
-      background-color: #c9414c;
+    .drag-handle:hover {
+      color: var(--accent-gold);
+    }
+
+    .drag-handle:active {
+      cursor: grabbing;
     }
 
     /* Вкладки */
@@ -267,31 +290,70 @@
     }
 
     .tab-btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 7px;
+      padding: 9px 13px 9px 8px;
       border-radius: var(--radius-md);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       background-color: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-tab);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      color: #e6edf3 !important;
+      -webkit-text-fill-color: #e6edf3;
+      border: 1px solid var(--border-main);
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
       white-space: nowrap;
+      user-select: none;
+      -webkit-user-select: none;
+      appearance: none;
+      -webkit-appearance: none;
     }
 
-    .tab-btn:hover {
+    .tab-btn:hover,
+    .tab-btn:focus {
+      background-color: var(--bg-hover);
       border-color: var(--accent-gold);
+      color: #e6edf3 !important;
+      -webkit-text-fill-color: #e6edf3;
     }
 
-    .tab-btn.active {
+    .tab-btn.active,
+    .tab-btn.active:hover,
+    .tab-btn.active:focus {
       background-color: var(--accent-gold);
       color: #141e26 !important;
       -webkit-text-fill-color: #141e26;
       border-color: var(--accent-gold);
       font-weight: 700;
+    }
+
+    .tab-btn .drag-handle {
+      padding: 3px 2px;
+      border-radius: 4px;
+    }
+
+    .tab-btn.active .drag-handle {
+      color: rgba(20, 30, 38, 0.7);
+    }
+
+    .tab-btn.active .drag-handle:hover {
+      color: #141e26;
+      background-color: rgba(20, 30, 38, 0.12);
+    }
+
+    .tab-btn.is-dragging {
+      opacity: 0.4;
+      border-style: dashed;
+    }
+
+    .tab-btn.drop-left {
+      box-shadow: -4px 0 0 0 var(--accent-gold);
+    }
+
+    .tab-btn.drop-right {
+      box-shadow: 4px 0 0 0 var(--accent-gold);
     }
 
     .tab-count {
@@ -304,26 +366,32 @@
       border-radius: 999px;
       font-size: 0.75rem;
       font-weight: 700;
-      background-color: rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #e6edf3;
+      -webkit-text-fill-color: #e6edf3;
     }
 
     .tab-btn.active .tab-count {
-      background-color: rgba(20, 30, 38, 0.18);
+      background-color: rgba(20, 30, 38, 0.16);
       color: #141e26;
       -webkit-text-fill-color: #141e26;
     }
 
     .tab-btn.tab-add {
+      padding: 9px 14px;
       background-color: transparent;
-      border: 1px dashed rgba(217, 185, 139, 0.6);
-      color: var(--accent-gold);
+      border: 1px dashed rgba(217, 185, 139, 0.65);
+      color: var(--accent-gold) !important;
+      -webkit-text-fill-color: var(--accent-gold);
       font-weight: 600;
     }
 
-    .tab-btn.tab-add:hover {
-      background-color: rgba(217, 185, 139, 0.1);
+    .tab-btn.tab-add:hover,
+    .tab-btn.tab-add:focus {
+      background-color: rgba(217, 185, 139, 0.12);
       border-color: var(--accent-gold);
+      color: var(--accent-gold) !important;
+      -webkit-text-fill-color: var(--accent-gold);
     }
 
     /* Заголовок раздела */
@@ -346,7 +414,7 @@
 
     .section-title {
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-main);
     }
 
@@ -356,16 +424,23 @@
       justify-content: center;
       min-width: 24px;
       height: 22px;
-      padding: 0 8px;
+      padding: 0 7px;
       border-radius: 999px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-tab);
-      color: var(--accent-gold);
       font-size: 0.78rem;
-      font-weight: 600;
+      font-weight: 700;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-main);
+      color: var(--accent-gold);
     }
 
-    /* Карточки сообщений (единый стиль, полоска слева 3px solid #d9b98b) */
+    .section-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Список карточек */
     .cards-list {
       display: flex;
       flex-direction: column;
@@ -373,26 +448,59 @@
     }
 
     .msg-card {
+      position: relative;
       background-color: var(--bg-card);
       border: 1px solid var(--border-main);
       border-left: 3px solid var(--accent-gold);
       border-radius: var(--radius-md);
       overflow: hidden;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .msg-card.is-dragging {
+      opacity: 0.4;
+      border-style: dashed;
+    }
+
+    .msg-card.drop-before {
+      box-shadow: 0 -4px 0 0 var(--accent-gold);
+    }
+
+    .msg-card.drop-after {
+      box-shadow: 0 4px 0 0 var(--accent-gold);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+    }
+
+    .card-header-row .drag-handle {
+      padding: 0 10px 0 12px;
+    }
+
+    .card-header-row .drag-handle:hover {
+      background-color: rgba(217, 185, 139, 0.08);
     }
 
     .card-header {
-      width: 100%;
+      flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       color: var(--text-main);
-      padding: 14px 16px;
+      padding: 14px 16px 14px 6px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       text-align: left;
       cursor: pointer;
+    }
+
+    .card-header.no-handle {
+      padding-left: 16px;
     }
 
     .card-header-content {
@@ -411,10 +519,9 @@
     }
 
     .card-title {
-      font-size: 0.97rem;
+      font-size: 0.96rem;
       font-weight: 700;
       color: var(--text-main);
-      word-break: break-word;
     }
 
     .card-tab-tag {
@@ -454,7 +561,6 @@
       color: var(--accent-gold);
     }
 
-    /* Тело раскрытой карточки */
     .card-body {
       display: none;
       padding: 0 16px 16px 16px;
@@ -490,15 +596,36 @@
       gap: 8px;
     }
 
+    /* Плавающий клон при перетаскивании */
+    .drag-ghost {
+      position: fixed;
+      pointer-events: none;
+      z-index: 999;
+      background-color: var(--bg-hover);
+      color: var(--text-main);
+      border: 1.5px solid var(--accent-gold);
+      border-radius: var(--radius-sm);
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      max-width: 300px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transform: translate(-50%, -125%);
+    }
+
     /* Кнопка добавления внизу вкладки */
     .inline-add-btn {
       width: 100%;
       margin-top: 14px;
       padding: 13px 16px;
       border-radius: var(--radius-md);
-      border: 1px dashed rgba(217, 185, 139, 0.5);
+      border: 1px dashed rgba(217, 185, 139, 0.55);
       background-color: rgba(28, 44, 56, 0.55);
-      color: var(--accent-gold);
+      color: var(--accent-gold) !important;
+      -webkit-text-fill-color: var(--accent-gold);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
@@ -510,7 +637,7 @@
     }
 
     .inline-add-btn:hover {
-      background-color: rgba(217, 185, 139, 0.1);
+      background-color: rgba(217, 185, 139, 0.12);
       border-color: var(--accent-gold);
     }
 
@@ -519,7 +646,7 @@
       text-align: center;
       padding: 36px 20px;
       background-color: var(--bg-card);
-      border: 1px dashed var(--border-tab);
+      border: 1px dashed var(--border-main);
       border-radius: var(--radius-md);
       color: var(--text-secondary);
       display: none;
@@ -545,8 +672,16 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       color: var(--text-secondary);
+    }
+
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--accent-gold);
+      font-weight: 600;
     }
 
     .footer-actions {
@@ -576,14 +711,14 @@
       width: 100%;
       max-width: 560px;
       background-color: var(--bg-card);
-      border: 1px solid var(--border-tab);
+      border: 1px solid var(--border-main);
       border-radius: var(--radius-md);
       overflow: hidden;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
     }
 
     .modal-box.modal-sm {
-      max-width: 400px;
+      max-width: 410px;
     }
 
     .modal-header {
@@ -605,9 +740,10 @@
       width: 30px;
       height: 30px;
       border-radius: 8px;
-      border: 1px solid var(--border-tab);
+      border: 1px solid var(--border-main);
       background-color: var(--bg-page);
-      color: var(--text-main);
+      color: var(--text-main) !important;
+      -webkit-text-fill-color: var(--text-main);
       cursor: pointer;
       font-size: 0.9rem;
     }
@@ -639,7 +775,7 @@
       width: 100%;
       padding: 10px 12px;
       background-color: var(--bg-page);
-      border: 1px solid var(--border-tab);
+      border: 1px solid var(--border-main);
       border-radius: var(--radius-sm);
       color: var(--text-main);
       font-size: 0.92rem;
@@ -652,7 +788,7 @@
 
     textarea.form-control {
       resize: vertical;
-      min-height: 160px;
+      min-height: 170px;
       line-height: 1.5;
     }
 
@@ -671,7 +807,7 @@
       line-height: 1.5;
     }
 
-    /* Уведомление */
+    /* Тост */
     .toast {
       position: fixed;
       bottom: 20px;
@@ -684,7 +820,7 @@
       border-radius: var(--radius-md);
       font-size: 0.86rem;
       font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       display: none;
       z-index: 200;
       max-width: calc(100% - 32px);
@@ -701,17 +837,17 @@
 
     @media (max-width: 600px) {
       .container {
-        padding: 16px 12px 32px;
+        padding: 16px 12px 36px;
       }
       .tab-btn {
-        padding: 9px 12px;
+        padding: 8px 11px 8px 7px;
         font-size: 0.84rem;
       }
       .card-header {
-        padding: 13px 14px;
+        padding: 13px 12px 13px 6px;
       }
       .card-body {
-        padding: 0 14px 14px 14px;
+        padding: 0 12px 14px 12px;
       }
       .card-actions {
         flex-direction: column;
@@ -742,14 +878,14 @@
 
       <div class="controls-bar">
         <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"></circle>
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input id="searchInput" class="search-input" type="text" placeholder="Поиск по всем вкладкам (заголовок или текст)...">
           <button id="btnClearSearch" class="search-clear" type="button" title="Очистить поиск">✕</button>
         </div>
-        <button id="btnToggleAll" type="button" class="btn-outline">Раскрыть все</button>
+        <button id="btnToggleAll" type="button" class="btn-secondary">Раскрыть все</button>
       </div>
     </header>
 
@@ -762,6 +898,10 @@
         <h2 id="sectionTitle" class="section-title">Запросы в банк</h2>
         <span id="countBadge" class="count-badge">0</span>
       </div>
+      <div id="sectionTabActions" class="section-actions">
+        <button id="btnRenameTab" type="button" class="btn-secondary btn-sm">Переименовать вкладку</button>
+        <button id="btnDeleteTab" type="button" class="btn-danger">Удалить вкладку</button>
+      </div>
     </div>
 
     <!-- Список карточек -->
@@ -769,7 +909,7 @@
 
     <!-- Кнопка добавления внизу вкладки -->
     <button id="btnInlineAdd" type="button" class="inline-add-btn">
-      + Добавить сообщение
+      + Добавить сообщение в эту вкладку
     </button>
 
     <!-- Пустое состояние -->
@@ -780,12 +920,12 @@
 
     <!-- Подвал -->
     <footer class="app-footer">
-      <span>Все изменения автоматически сохраняются в браузере.</span>
+      <span class="version-badge">Версия 2.0 · перетаскивание вкладок и карточек (⋮⋮)</span>
       <div class="footer-actions">
-        <button id="btnExport" type="button" class="btn-outline btn-outline-sm">Экспорт JSON</button>
-        <button id="btnImport" type="button" class="btn-outline btn-outline-sm">Импорт JSON</button>
+        <button id="btnExport" type="button" class="btn-secondary btn-sm">Экспорт JSON</button>
+        <button id="btnImport" type="button" class="btn-secondary btn-sm">Импорт JSON</button>
         <input id="fileImport" class="hidden-input" type="file" accept=".json">
-        <button id="btnReset" type="button" class="btn-danger-soft">Сбросить к исходным</button>
+        <button id="btnReset" type="button" class="btn-danger">Сбросить базу</button>
       </div>
     </footer>
   </div>
@@ -805,39 +945,40 @@
             <select id="msgTabSelect" class="form-control"></select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="msgTitleInput">Заголовок</label>
-            <input id="msgTitleInput" class="form-control" type="text" required placeholder="Введите заголовок сообщения">
+            <label class="form-label" for="msgTitleInput">Заголовок сообщения</label>
+            <input id="msgTitleInput" class="form-control" type="text" required placeholder="Краткое название шаблона">
           </div>
           <div class="form-group">
             <label class="form-label" for="msgTextInput">Текст сообщения</label>
-            <textarea id="msgTextInput" class="form-control" required placeholder="Введите текст сообщения..."></textarea>
+            <textarea id="msgTextInput" class="form-control" required placeholder="Введите текст сообщения для клиента..."></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button id="cancelMessageModal" type="button" class="btn-outline">Отмена</button>
+          <button id="cancelMessageModal" type="button" class="btn-secondary">Отмена</button>
           <button type="submit" class="btn-gold">Сохранить</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Модальное окно: новая вкладка -->
+  <!-- Модальное окно: новая / переименование вкладки -->
   <div id="tabModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box modal-sm">
       <div class="modal-header">
-        <h3 class="modal-title">Новая вкладка</h3>
+        <h3 id="tabModalTitle" class="modal-title">Новая вкладка</h3>
         <button id="closeTabModal" type="button" class="modal-close" aria-label="Закрыть">✕</button>
       </div>
       <form id="tabForm">
         <div class="modal-body">
+          <input id="editTabId" type="hidden">
           <div class="form-group">
             <label class="form-label" for="newTabNameInput">Название вкладки</label>
             <input id="newTabNameInput" class="form-control" type="text" required placeholder="Например: Возражения">
           </div>
         </div>
         <div class="modal-footer">
-          <button id="cancelTabModal" type="button" class="btn-outline">Отмена</button>
-          <button type="submit" class="btn-gold">Создать</button>
+          <button id="cancelTabModal" type="button" class="btn-secondary">Отмена</button>
+          <button id="tabModalSubmitBtn" type="submit" class="btn-gold">Сохранить</button>
         </div>
       </form>
     </div>
@@ -854,8 +995,8 @@
         <p id="confirmText" class="confirm-text"></p>
       </div>
       <div class="modal-footer">
-        <button id="cancelConfirm" type="button" class="btn-outline">Отмена</button>
-        <button id="okConfirm" type="button" class="btn-danger-solid">Подтвердить</button>
+        <button id="cancelConfirm" type="button" class="btn-secondary">Отмена</button>
+        <button id="okConfirm" type="button" class="btn-danger">Подтвердить</button>
       </div>
     </div>
   </div>
@@ -875,7 +1016,7 @@
           { id: 'touchpoints', name: 'Касания и дожим' }
         ],
         messages: [
-          // === ВКЛАДКА 1: Запросы в банк ===
+          // === Вкладка 1: Запросы в банк ===
           {
             id: 'm1',
             tabId: 'bank',
@@ -929,7 +1070,7 @@
 выписка о движении денежных средств по кредитному договору за весь период его действия с отражением всех списаний, в том числе за страховки и дополнительные услуги.`
           },
 
-          // === ВКЛАДКА 2: Отказы ===
+          // === Вкладка 2: Отказы ===
           {
             id: 'm6',
             tabId: 'refusals',
@@ -939,13 +1080,13 @@
           {
             id: 'm7',
             tabId: 'refusals',
-            title: 'Отказ по сумме кредита (менее 200 000 ₽)',
+            title: 'Отказ по сумме кредита (меньше 200 000 ₽)',
             text: `К сожалению, ваш кредит не подходит по сумме — мы рассматриваем кредиты от 200 000 ₽. При меньшей сумме возврат экономически невыгоден, поэтому взять его в работу не сможем. Надеемся на понимание!`
           },
           {
             id: 'm8',
             tabId: 'refusals',
-            title: 'Отказ по небольшой сумме возврата (менее 50 000 ₽)',
+            title: 'Отказ по сумме возврата (меньше 50 000 ₽)',
             text: `Даниил, поясню. Мы берём в работу дела, где предполагаемая сумма возврата составляет не менее 50 000 рублей. У вас списания примерно по 370 рублей, поэтому набрать такую сумму, скорее всего, не получится.
 
 В первые 14–30 дней после оформления кредита от страховки можно было отказаться напрямую через банк. Сейчас возврат возможен только при наличии соответствующих правовых оснований, в том числе с помощью юристов.
@@ -957,7 +1098,7 @@
           {
             id: 'm9',
             tabId: 'refusals',
-            title: 'Не наш профиль (региональные выплаты)',
+            title: 'Отказ по рекламе региональных выплат',
             text: `Диана, здравствуйте! 😊 Похоже, произошло небольшое недопонимание. Вы перешли по рекламе нашего партнёра, который, вероятно, занимается вопросами региональных выплат. Но это отдельное направление, мы такими выплатами не занимаемся.
 
 Наша специализация - возврат страховок и дополнительных услуг по кредитам.
@@ -967,7 +1108,7 @@
           {
             id: 'm10',
             tabId: 'refusals',
-            title: 'Отказ по кредитам ИП и юрлиц',
+            title: 'Отказ по кредитам на ИП и юрлица',
             text: `К сожалению, ваш кредит не подходит под наши критерии. Мы работаем только с кредитами, оформленными на физических лиц для личных нужд. Кредиты, оформленные на ИП или юридические лица, мы не берём в работу.
 
 Это связано с особенностями правового регулирования и судебной практики. При оформлении кредитов для предпринимательской деятельности предполагается, что заёмщик обладает определённым уровнем финансовой и юридической грамотности. Поэтому доказать факт навязывания дополнительных услуг в таких случаях значительно сложнее.
@@ -975,11 +1116,11 @@
 Не хотелось бы создавать у вас ложных ожиданий, поэтому, к сожалению, по этому договору помочь не сможем. Спасибо за понимание!`
           },
 
-          // === ВКЛАДКА 3: Условия и пояснения ===
+          // === Вкладка 3: Условия и пояснения ===
           {
             id: 'm11',
             tabId: 'conditions',
-            title: 'Стоимость услуг и работа по постоплате',
+            title: 'Стоимость услуг и постоплата',
             text: `Стоимость зависит от объёма и сложности работы. Поэтому сначала изучаем документы, определяем, что и сколько можно вернуть. Возможно, возвращать будет нечего.
 
 После проверки я озвучу условия и стоимость услуг.
@@ -989,7 +1130,7 @@
           {
             id: 'm12',
             tabId: 'conditions',
-            title: 'Действующие кредиты, сроки и исключения (Сбербанк, ВТБ)',
+            title: 'Действующие кредиты и исключения (Сбер, ВТБ, Альфа)',
             text: `Да, конечно, с действующими кредитами работаем. Но важно учитывать банк и дату заключения кредитного договора.
 
 Сейчас мы принимаем на рассмотрение договоры, оформленные не ранее января 2024 года, поскольку ориентируемся на трёхлетний срок обращения за возвратом страховок.
@@ -1005,7 +1146,7 @@
           {
             id: 'm13',
             tabId: 'conditions',
-            title: 'Сбор информации по каждому кредиту отдельно',
+            title: 'Запрос информации по каждому кредиту отдельно',
             text: `Мне нужна информация по каждому кредиту отдельно. Пожалуйста, по каждому кредиту напишите отдельное сообщение, указав:
 
 1. Название банка.
@@ -1022,7 +1163,7 @@
           {
             id: 'm14',
             tabId: 'conditions',
-            title: 'Почему 50% (сравнение с юристами за 20–30%)',
+            title: 'Отработка возражения по стоимости (50% vs 20-30%)',
             text: `Смотрите, здесь важно учитывать не только стоимость услуг, но и то, что вы за неё получаете.
 
 Вам достаточно передать документы юристу. Всю дальнейшую работу наши специалисты берут на себя: подготовку заявлений, обращения в банки и сопровождение всей процедуры возврата. Вам не нужно никуда ходить и самостоятельно заниматься этими вопросами. И только после того, как деньги поступят вам на счёт, вы оплачиваете наши услуги в размере 50% от возвращённой суммы.
@@ -1036,17 +1177,17 @@
           {
             id: 'm15',
             tabId: 'conditions',
-            title: 'Не тороплю, проверка компании по реестрам',
+            title: 'Спокойное ознакомление и проверка компании',
             text: `Конечно, я вас совершенно не тороплю. Спокойно ознакомьтесь с договором, посмотрите информацию о нашей компании, при желании проверьте нас по открытым реестрам. Мы работаем официально и открыто, поэтому вся необходимая информация доступна для проверки.
 
 Для нас главное, чтобы вы чувствовали себя уверенно, понимали условия сотрудничества и принимали решение спокойно, без каких-либо сомнений. 😊`
           },
 
-          // === ВКЛАДКА 4: Касания и дожим ===
+          // === Вкладка 4: Касания и дожим ===
           {
             id: 'm16',
             tabId: 'touchpoints',
-            title: 'Повторное касание и сбор базовых данных (Светлана)',
+            title: 'Повторное касание (не получила ответа)',
             text: `Светлана, добрый день! 😊 Не получила от вас ответа. Возможно, вчера вас отвлекли дела, и вы потеряли наш диалог.
 
 Подскажите, пожалуйста, вопрос возврата страховки по вашему кредиту для вас по-прежнему актуален?
@@ -1064,7 +1205,7 @@
           {
             id: 'm17',
             tabId: 'touchpoints',
-            title: 'Касание по договору на рабочем столе (Павел)',
+            title: 'Вечернее касание по договору',
             text: `Добрый вечер, Павел 🌙🎄. Как ваши дела? Удалось ли с договором ознакомиться? 
 
 Просто у меня на рабочем столе висит Ваш договор и я не знаю что делать- запускать в работу или нет`
@@ -1072,7 +1213,7 @@
           {
             id: 'm18',
             tabId: 'touchpoints',
-            title: 'Про самостоятельный возврат и отказ банка',
+            title: 'Дожим после самостоятельного отказа банка',
             text: `К сожалению вам отказано в возврате страховки - такие сообщения чаще всего получают люди, которые самостоятельно пытаются вернуть страховку. 
 
 Давайте не будем затягивать , и поработаем с нами, что бы вы получили свои денежные средства и забрали страховку, которую вам навязал банк ) 
@@ -1082,7 +1223,7 @@
           {
             id: 'm19',
             tabId: 'touchpoints',
-            title: 'Лёгкое касание с юмором (Ольга)',
+            title: 'Лёгкое утреннее касание (дела взяли в заложники)',
             text: `Ольга, доброе утро! Если дела взяли вас в заложники, моргните, пожалуйста! 😄 Можно просто смайликом.
 
 А если серьёзно, подскажите, вопрос с возвратом страховок для вас ещё актуален? Продолжаем собирать документы и двигаться дальше или пока решили отложить? Хочу понимать, как нам лучше действовать. 😊`
@@ -1090,7 +1231,7 @@
           {
             id: 'm20',
             tabId: 'touchpoints',
-            title: 'Другие кредиты и реферальная программа (5%)',
+            title: 'Реферальная программа (бонус 5%) и другие кредиты',
             text: `Возможно, у вас есть другие кредиты, подходящие под наши критерии, например потребительский или автокредит. Можем проверить и их.
 
 А ещё такие кредиты могут быть у ваших близких или знакомых. Просто поделитесь с ними моим контактом.
@@ -1102,52 +1243,79 @@
         ]
       };
 
-      let state = loadState();
-      let activeTabId = state.tabs[0] ? state.tabs[0].id : null;
-      let searchQuery = '';
-      let openIds = new Set();
-      let confirmAction = null;
-      let toastTimer = null;
+      // Умная нормализация данных из localStorage или JSON-файла
+      function normalizeData(raw) {
+        if (!raw) return null;
 
-      // Элементы DOM
-      const tabsNav = document.getElementById('tabsNav');
-      const sectionTitle = document.getElementById('sectionTitle');
-      const countBadge = document.getElementById('countBadge');
-      const cardsList = document.getElementById('cardsList');
-      const emptyState = document.getElementById('emptyState');
-      const emptyStateText = document.getElementById('emptyStateText');
-      const searchInput = document.getElementById('searchInput');
-      const btnClearSearch = document.getElementById('btnClearSearch');
-      const btnToggleAll = document.getElementById('btnToggleAll');
-      const btnInlineAdd = document.getElementById('btnInlineAdd');
+        // Вариант 1: массив вкладок с вложенными items / messages
+        if (Array.isArray(raw)) {
+          const tabs = [];
+          const messages = [];
+          raw.forEach((t, idx) => {
+            if (!t || typeof t !== 'object') return;
+            const tabId = String(t.id || ('tab_' + idx));
+            const tabName = String(t.name || t.title || ('Вкладка ' + (idx + 1)));
+            tabs.push({ id: tabId, name: tabName });
+            const list = Array.isArray(t.messages) ? t.messages : (Array.isArray(t.items) ? t.items : []);
+            list.forEach((m, mIdx) => {
+              if (!m || typeof m !== 'object') return;
+              messages.push({
+                id: String(m.id || ('msg_' + idx + '_' + mIdx)),
+                tabId: tabId,
+                title: String(m.title || 'Без заголовка'),
+                text: String(m.text || m.content || '')
+              });
+            });
+          });
+          return tabs.length ? { tabs, messages } : null;
+        }
 
-      const messageModal = document.getElementById('messageModal');
-      const messageModalTitle = document.getElementById('messageModalTitle');
-      const messageForm = document.getElementById('messageForm');
-      const editMsgId = document.getElementById('editMsgId');
-      const msgTabSelect = document.getElementById('msgTabSelect');
-      const msgTitleInput = document.getElementById('msgTitleInput');
-      const msgTextInput = document.getElementById('msgTextInput');
+        // Вариант 2: объект { tabs, messages } или { tabs, items }
+        if (typeof raw === 'object' && Array.isArray(raw.tabs)) {
+          const tabs = raw.tabs.map((t, idx) => ({
+            id: String(t.id || ('tab_' + idx)),
+            name: String(t.name || t.title || ('Вкладка ' + (idx + 1)))
+          }));
+          const rawMessages = Array.isArray(raw.messages)
+            ? raw.messages
+            : (Array.isArray(raw.items) ? raw.items : []);
 
-      const tabModal = document.getElementById('tabModal');
-      const tabForm = document.getElementById('tabForm');
-      const newTabNameInput = document.getElementById('newTabNameInput');
+          // Если сообщения лежали внутри объектов tabs
+          let messages = [];
+          if (rawMessages.length > 0) {
+            messages = rawMessages.map((m, idx) => ({
+              id: String(m.id || ('msg_' + idx)),
+              tabId: String(m.tabId || m.categoryId || (tabs[0] ? tabs[0].id : 'bank')),
+              title: String(m.title || 'Без заголовка'),
+              text: String(m.text || m.content || '')
+            }));
+          } else {
+            raw.tabs.forEach((t, idx) => {
+              const tabId = tabs[idx].id;
+              const nested = Array.isArray(t.messages) ? t.messages : (Array.isArray(t.items) ? t.items : []);
+              nested.forEach((m, mIdx) => {
+                messages.push({
+                  id: String(m.id || ('msg_' + idx + '_' + mIdx)),
+                  tabId: tabId,
+                  title: String(m.title || 'Без заголовка'),
+                  text: String(m.text || m.content || '')
+                });
+              });
+            });
+          }
+          return tabs.length ? { tabs, messages } : null;
+        }
 
-      const confirmModal = document.getElementById('confirmModal');
-      const confirmTitle = document.getElementById('confirmTitle');
-      const confirmText = document.getElementById('confirmText');
-
-      const fileImport = document.getElementById('fileImport');
-      const toastEl = document.getElementById('toast');
+        return null;
+      }
 
       function loadState() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
-            const parsed = JSON.parse(raw);
-            if (parsed && Array.isArray(parsed.tabs) && Array.isArray(parsed.messages)) {
-              return parsed;
-            }
+          const rawStr = localStorage.getItem(STORAGE_KEY);
+          if (rawStr) {
+            const parsed = JSON.parse(rawStr);
+            const normalized = normalizeData(parsed);
+            if (normalized) return normalized;
           }
         } catch (err) {
           console.error('Ошибка чтения localStorage:', err);
@@ -1166,6 +1334,50 @@
       function uid(prefix) {
         return prefix + '_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
       }
+
+      let state = loadState();
+      let activeTabId = state.tabs[0] ? state.tabs[0].id : null;
+      let searchQuery = '';
+      let openIds = new Set();
+      let confirmAction = null;
+      let toastTimer = null;
+
+      // Элементы DOM
+      const tabsNav = document.getElementById('tabsNav');
+      const sectionTitle = document.getElementById('sectionTitle');
+      const countBadge = document.getElementById('countBadge');
+      const sectionTabActions = document.getElementById('sectionTabActions');
+      const btnRenameTab = document.getElementById('btnRenameTab');
+      const btnDeleteTab = document.getElementById('btnDeleteTab');
+      const cardsList = document.getElementById('cardsList');
+      const emptyState = document.getElementById('emptyState');
+      const emptyStateText = document.getElementById('emptyStateText');
+      const searchInput = document.getElementById('searchInput');
+      const btnClearSearch = document.getElementById('btnClearSearch');
+      const btnToggleAll = document.getElementById('btnToggleAll');
+      const btnInlineAdd = document.getElementById('btnInlineAdd');
+
+      const messageModal = document.getElementById('messageModal');
+      const messageModalTitle = document.getElementById('messageModalTitle');
+      const messageForm = document.getElementById('messageForm');
+      const editMsgId = document.getElementById('editMsgId');
+      const msgTabSelect = document.getElementById('msgTabSelect');
+      const msgTitleInput = document.getElementById('msgTitleInput');
+      const msgTextInput = document.getElementById('msgTextInput');
+
+      const tabModal = document.getElementById('tabModal');
+      const tabModalTitle = document.getElementById('tabModalTitle');
+      const tabModalSubmitBtn = document.getElementById('tabModalSubmitBtn');
+      const editTabId = document.getElementById('editTabId');
+      const tabForm = document.getElementById('tabForm');
+      const newTabNameInput = document.getElementById('newTabNameInput');
+
+      const confirmModal = document.getElementById('confirmModal');
+      const confirmTitle = document.getElementById('confirmTitle');
+      const confirmText = document.getElementById('confirmText');
+
+      const fileImport = document.getElementById('fileImport');
+      const toastEl = document.getElementById('toast');
 
       function getTabName(tabId) {
         const tab = state.tabs.find(t => t.id === tabId);
@@ -1253,10 +1465,180 @@
         svg.setAttribute('stroke-width', '2.2');
         svg.setAttribute('stroke-linecap', 'round');
         svg.setAttribute('stroke-linejoin', 'round');
+        svg.setAttribute('aria-hidden', 'true');
         const poly = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
         poly.setAttribute('points', '6 9 12 15 18 9');
         svg.appendChild(poly);
         return svg;
+      }
+
+      function createGripSvg(size) {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.setAttribute('width', String(size));
+        svg.setAttribute('height', String(size));
+        svg.setAttribute('viewBox', '0 0 24 24');
+        svg.setAttribute('fill', 'currentColor');
+        svg.setAttribute('aria-hidden', 'true');
+        const points = [
+          [9, 5], [15, 5],
+          [9, 12], [15, 12],
+          [9, 19], [15, 19]
+        ];
+        points.forEach(([cx, cy]) => {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('cx', String(cx));
+          c.setAttribute('cy', String(cy));
+          c.setAttribute('r', '1.9');
+          svg.appendChild(c);
+        });
+        return svg;
+      }
+
+      // === DRAG & DROP ДЛЯ ВКЛАДОК (Pointer Events, поддержка многострочного wrap) ===
+      function startTabDrag(e, draggedTab, tabEl) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        tabEl.classList.add('is-dragging');
+
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.textContent = draggedTab.name;
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+        document.body.appendChild(ghost);
+
+        let targetTabId = null;
+        let insertAfter = false;
+
+        const clearIndicators = () => {
+          tabsNav.querySelectorAll('.tab-btn').forEach(el => {
+            el.classList.remove('drop-left', 'drop-right');
+          });
+        };
+
+        const onMove = (ev) => {
+          ghost.style.left = ev.clientX + 'px';
+          ghost.style.top = ev.clientY + 'px';
+          clearIndicators();
+          targetTabId = null;
+
+          const tabEls = Array.from(tabsNav.querySelectorAll('.tab-btn[data-tab-id]'));
+          for (const el of tabEls) {
+            if (el.dataset.tabId === draggedTab.id) continue;
+            const rect = el.getBoundingClientRect();
+            if (
+              ev.clientX >= rect.left - 8 &&
+              ev.clientX <= rect.right + 8 &&
+              ev.clientY >= rect.top - 10 &&
+              ev.clientY <= rect.bottom + 10
+            ) {
+              targetTabId = el.dataset.tabId;
+              insertAfter = ev.clientX > rect.left + rect.width / 2;
+              el.classList.add(insertAfter ? 'drop-right' : 'drop-left');
+              break;
+            }
+          }
+        };
+
+        const onEnd = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onEnd);
+          window.removeEventListener('pointercancel', onEnd);
+          tabEl.classList.remove('is-dragging');
+          clearIndicators();
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+
+          if (targetTabId && targetTabId !== draggedTab.id) {
+            const fromIdx = state.tabs.findIndex(t => t.id === draggedTab.id);
+            if (fromIdx !== -1) {
+              const [moved] = state.tabs.splice(fromIdx, 1);
+              let toIdx = state.tabs.findIndex(t => t.id === targetTabId);
+              if (toIdx !== -1) {
+                if (insertAfter) toIdx += 1;
+                state.tabs.splice(toIdx, 0, moved);
+                saveState();
+                renderTabs();
+                showToast('Порядок сохранён');
+              }
+            }
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onEnd);
+        window.addEventListener('pointercancel', onEnd);
+      }
+
+      // === DRAG & DROP ДЛЯ КАРТОЧЕК СООБЩЕНИЙ (Pointer Events) ===
+      function startCardDrag(e, draggedMsg, cardEl) {
+        e.preventDefault();
+        e.stopPropagation();
+
+        cardEl.classList.add('is-dragging');
+
+        const ghost = document.createElement('div');
+        ghost.className = 'drag-ghost';
+        ghost.textContent = draggedMsg.title;
+        ghost.style.left = e.clientX + 'px';
+        ghost.style.top = e.clientY + 'px';
+        document.body.appendChild(ghost);
+
+        let targetMsgId = null;
+        let insertAfter = false;
+
+        const clearIndicators = () => {
+          cardsList.querySelectorAll('.msg-card').forEach(el => {
+            el.classList.remove('drop-before', 'drop-after');
+          });
+        };
+
+        const onMove = (ev) => {
+          ghost.style.left = ev.clientX + 'px';
+          ghost.style.top = ev.clientY + 'px';
+          clearIndicators();
+          targetMsgId = null;
+
+          const cardEls = Array.from(cardsList.querySelectorAll('.msg-card[data-msg-id]'));
+          for (const el of cardEls) {
+            if (el.dataset.msgId === draggedMsg.id) continue;
+            const rect = el.getBoundingClientRect();
+            if (ev.clientY >= rect.top - 8 && ev.clientY <= rect.bottom + 8) {
+              targetMsgId = el.dataset.msgId;
+              insertAfter = ev.clientY > rect.top + rect.height / 2;
+              el.classList.add(insertAfter ? 'drop-after' : 'drop-before');
+              break;
+            }
+          }
+        };
+
+        const onEnd = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onEnd);
+          window.removeEventListener('pointercancel', onEnd);
+          cardEl.classList.remove('is-dragging');
+          clearIndicators();
+          if (ghost.parentNode) ghost.parentNode.removeChild(ghost);
+
+          if (targetMsgId && targetMsgId !== draggedMsg.id) {
+            const fromIdx = state.messages.findIndex(m => m.id === draggedMsg.id);
+            if (fromIdx !== -1) {
+              const [moved] = state.messages.splice(fromIdx, 1);
+              let toIdx = state.messages.findIndex(m => m.id === targetMsgId);
+              if (toIdx !== -1) {
+                if (insertAfter) toIdx += 1;
+                state.messages.splice(toIdx, 0, moved);
+                saveState();
+                renderCards();
+                showToast('Порядок сохранён');
+              }
+            }
+          }
+        };
+
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onEnd);
+        window.addEventListener('pointercancel', onEnd);
       }
 
       function renderTabs() {
@@ -1265,7 +1647,15 @@
         state.tabs.forEach(tab => {
           const btn = document.createElement('button');
           btn.type = 'button';
+          btn.dataset.tabId = tab.id;
           btn.className = 'tab-btn' + (tab.id === activeTabId && !searchQuery.trim() ? ' active' : '');
+
+          const grip = document.createElement('span');
+          grip.className = 'drag-handle';
+          grip.title = 'Перетащить вкладку';
+          grip.appendChild(createGripSvg(14));
+          grip.addEventListener('pointerdown', (e) => startTabDrag(e, tab, btn));
+          grip.addEventListener('click', (e) => e.stopPropagation());
 
           const nameSpan = document.createElement('span');
           nameSpan.textContent = tab.name;
@@ -1274,6 +1664,7 @@
           countSpan.className = 'tab-count';
           countSpan.textContent = String(getTabCount(tab.id));
 
+          btn.appendChild(grip);
           btn.appendChild(nameSpan);
           btn.appendChild(countSpan);
 
@@ -1294,11 +1685,7 @@
         addBtn.type = 'button';
         addBtn.className = 'tab-btn tab-add';
         addBtn.textContent = '+ Вкладка';
-        addBtn.addEventListener('click', () => {
-          newTabNameInput.value = '';
-          tabModal.classList.add('open');
-          setTimeout(() => newTabNameInput.focus(), 40);
-        });
+        addBtn.addEventListener('click', () => openTabModal(null));
         tabsNav.appendChild(addBtn);
       }
 
@@ -1308,6 +1695,8 @@
 
         sectionTitle.textContent = isSearching ? 'Результаты поиска' : getTabName(activeTabId);
         countBadge.textContent = String(items.length);
+        sectionTabActions.style.display = (!isSearching && activeTabId) ? 'flex' : 'none';
+        btnDeleteTab.style.display = state.tabs.length > 1 ? 'inline-flex' : 'none';
         updateToggleAllLabel(items);
 
         cardsList.innerHTML = '';
@@ -1326,12 +1715,25 @@
           const isOpen = openIds.has(msg.id);
 
           const card = document.createElement('article');
+          card.dataset.msgId = msg.id;
           card.className = 'msg-card' + (isOpen ? ' is-open' : '');
 
-          // Шапка аккордеона
+          const headerRow = document.createElement('div');
+          headerRow.className = 'card-header-row';
+
+          // Ручка перетаскивания (скрывается во время поиска)
+          if (!isSearching) {
+            const dragHandle = document.createElement('div');
+            dragHandle.className = 'drag-handle';
+            dragHandle.title = 'Перетащить сообщение';
+            dragHandle.appendChild(createGripSvg(16));
+            dragHandle.addEventListener('pointerdown', (e) => startCardDrag(e, msg, card));
+            headerRow.appendChild(dragHandle);
+          }
+
           const headerBtn = document.createElement('button');
           headerBtn.type = 'button';
-          headerBtn.className = 'card-header';
+          headerBtn.className = 'card-header' + (isSearching ? ' no-handle' : '');
           headerBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 
           const headerContent = document.createElement('div');
@@ -1375,7 +1777,9 @@
             updateToggleAllLabel(items);
           });
 
-          // Тело карточки
+          headerRow.appendChild(headerBtn);
+          card.appendChild(headerRow);
+
           const bodyEl = document.createElement('div');
           bodyEl.className = 'card-body';
 
@@ -1400,13 +1804,13 @@
 
           const editBtn = document.createElement('button');
           editBtn.type = 'button';
-          editBtn.className = 'btn-outline btn-outline-sm';
+          editBtn.className = 'btn-secondary btn-sm';
           editBtn.textContent = 'Редактировать';
           editBtn.addEventListener('click', () => openEditModal(msg));
 
           const deleteBtn = document.createElement('button');
           deleteBtn.type = 'button';
-          deleteBtn.className = 'btn-danger-soft';
+          deleteBtn.className = 'btn-danger';
           deleteBtn.textContent = 'Удалить';
           deleteBtn.addEventListener('click', () => {
             openConfirm(
@@ -1431,9 +1835,7 @@
           bodyEl.appendChild(textEl);
           bodyEl.appendChild(actionsEl);
 
-          card.appendChild(headerBtn);
           card.appendChild(bodyEl);
-
           cardsList.appendChild(card);
         });
       }
@@ -1444,6 +1846,34 @@
         btnInlineAdd.style.display = searchQuery.trim() ? 'none' : 'flex';
       }
 
+      // Поиск и Раскрыть/Свернуть все
+      searchInput.addEventListener('input', () => {
+        searchQuery = searchInput.value;
+        btnClearSearch.classList.toggle('visible', Boolean(searchQuery));
+        render();
+      });
+
+      btnClearSearch.addEventListener('click', () => {
+        searchQuery = '';
+        searchInput.value = '';
+        btnClearSearch.classList.remove('visible');
+        render();
+        searchInput.focus();
+      });
+
+      btnToggleAll.addEventListener('click', () => {
+        const items = getFilteredMessages();
+        if (items.length === 0) return;
+        const allOpen = items.every(m => openIds.has(m.id));
+        if (allOpen) {
+          items.forEach(m => openIds.delete(m.id));
+        } else {
+          items.forEach(m => openIds.add(m.id));
+        }
+        renderCards();
+      });
+
+      // Модальное окно сообщения
       function fillTabSelect(selectedId) {
         msgTabSelect.innerHTML = '';
         state.tabs.forEach(tab => {
@@ -1475,13 +1905,12 @@
         setTimeout(() => msgTitleInput.focus(), 40);
       }
 
-      document.getElementById('btnAddMessage').addEventListener('click', openAddModal);
-      btnInlineAdd.addEventListener('click', openAddModal);
-
       function closeMessageModal() {
         messageModal.classList.remove('open');
       }
 
+      document.getElementById('btnAddMessage').addEventListener('click', openAddModal);
+      btnInlineAdd.addEventListener('click', openAddModal);
       document.getElementById('closeMessageModal').addEventListener('click', closeMessageModal);
       document.getElementById('cancelMessageModal').addEventListener('click', closeMessageModal);
 
@@ -1513,7 +1942,23 @@
         render();
       });
 
-      // Новая вкладка
+      // Модальное окно вкладки
+      function openTabModal(tab) {
+        if (tab) {
+          tabModalTitle.textContent = 'Переименовать вкладку';
+          tabModalSubmitBtn.textContent = 'Сохранить';
+          editTabId.value = tab.id;
+          newTabNameInput.value = tab.name;
+        } else {
+          tabModalTitle.textContent = 'Новая вкладка';
+          tabModalSubmitBtn.textContent = 'Сохранить';
+          editTabId.value = '';
+          newTabNameInput.value = '';
+        }
+        tabModal.classList.add('open');
+        setTimeout(() => newTabNameInput.focus(), 40);
+      }
+
       function closeTabModal() {
         tabModal.classList.remove('open');
       }
@@ -1521,24 +1966,58 @@
       document.getElementById('closeTabModal').addEventListener('click', closeTabModal);
       document.getElementById('cancelTabModal').addEventListener('click', closeTabModal);
 
+      btnRenameTab.addEventListener('click', () => {
+        const currentTab = state.tabs.find(t => t.id === activeTabId);
+        if (currentTab) openTabModal(currentTab);
+      });
+
+      btnDeleteTab.addEventListener('click', () => {
+        if (state.tabs.length <= 1) return;
+        const currentTab = state.tabs.find(t => t.id === activeTabId);
+        if (!currentTab) return;
+        const count = getTabCount(currentTab.id);
+        openConfirm(
+          'Удалить вкладку?',
+          `Вкладка «${currentTab.name}» и все сообщения в ней (${count} шт.) будут удалены без возможности восстановления.`,
+          () => {
+            state.tabs = state.tabs.filter(t => t.id !== currentTab.id);
+            state.messages = state.messages.filter(m => m.tabId !== currentTab.id);
+            activeTabId = state.tabs[0] ? state.tabs[0].id : null;
+            saveState();
+            render();
+            showToast('Вкладка удалена');
+          }
+        );
+      });
+
       tabForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = newTabNameInput.value.trim();
         if (!name) return;
 
-        const newTab = { id: uid('tab'), name };
-        state.tabs.push(newTab);
-        activeTabId = newTab.id;
-        searchQuery = '';
-        searchInput.value = '';
-        btnClearSearch.classList.remove('visible');
-        saveState();
-        closeTabModal();
-        render();
-        showToast('Вкладка создана');
+        const id = editTabId.value;
+        if (id) {
+          const tab = state.tabs.find(t => t.id === id);
+          if (tab) tab.name = name;
+          saveState();
+          closeTabModal();
+          render();
+          showToast('Вкладка переименована');
+        } else {
+          const newTab = { id: uid('tab'), name };
+          state.tabs.push(newTab);
+          activeTabId = newTab.id;
+          searchQuery = '';
+          searchInput.value = '';
+          btnClearSearch.classList.remove('visible');
+          saveState();
+          closeTabModal();
+          render();
+          showToast('Вкладка создана');
+        }
       });
 
-      // Подтверждение
+      // Модальное окно подтверждения
       function openConfirm(title, text, onOk) {
         confirmTitle.textContent = title;
         confirmText.textContent = text;
@@ -1546,57 +2025,32 @@
         confirmModal.classList.add('open');
       }
 
-      function closeConfirm() {
+      function closeConfirmModal() {
         confirmModal.classList.remove('open');
         confirmAction = null;
       }
 
-      document.getElementById('closeConfirmModal').addEventListener('click', closeConfirm);
-      document.getElementById('cancelConfirm').addEventListener('click', closeConfirm);
+      document.getElementById('closeConfirmModal').addEventListener('click', closeConfirmModal);
+      document.getElementById('cancelConfirm').addEventListener('click', closeConfirmModal);
       document.getElementById('okConfirm').addEventListener('click', () => {
-        if (typeof confirmAction === 'function') confirmAction();
-        closeConfirm();
-      });
-
-      // Раскрыть / свернуть все
-      btnToggleAll.addEventListener('click', () => {
-        const items = getFilteredMessages();
-        const allOpen = items.length > 0 && items.every(m => openIds.has(m.id));
-        if (allOpen) {
-          items.forEach(m => openIds.delete(m.id));
-        } else {
-          items.forEach(m => openIds.add(m.id));
-        }
-        renderCards();
-      });
-
-      // Поиск
-      searchInput.addEventListener('input', () => {
-        searchQuery = searchInput.value;
-        btnClearSearch.classList.toggle('visible', Boolean(searchQuery));
-        render();
-      });
-
-      btnClearSearch.addEventListener('click', () => {
-        searchQuery = '';
-        searchInput.value = '';
-        btnClearSearch.classList.remove('visible');
-        render();
+        const fn = confirmAction;
+        closeConfirmModal();
+        if (typeof fn === 'function') fn();
       });
 
       // Экспорт JSON
       document.getElementById('btnExport').addEventListener('click', () => {
         try {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json;charset=utf-8' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = 'insurance_templates.json';
+          a.download = 'templates_backup.json';
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
           URL.revokeObjectURL(url);
-          showToast('База экспортирована в JSON');
+          showToast('Резервная копия скачана');
         } catch (err) {
           showToast('Ошибка при экспорте');
         }
@@ -1615,11 +2069,12 @@
         reader.onload = function (ev) {
           try {
             const parsed = JSON.parse(ev.target.result);
-            if (!parsed || !Array.isArray(parsed.tabs) || !Array.isArray(parsed.messages)) {
+            const normalized = normalizeData(parsed);
+            if (!normalized) {
               showToast('Неверный формат файла JSON');
               return;
             }
-            state = parsed;
+            state = normalized;
             activeTabId = state.tabs[0] ? state.tabs[0].id : null;
             openIds.clear();
             saveState();
@@ -1635,7 +2090,7 @@
       // Сброс к исходным
       document.getElementById('btnReset').addEventListener('click', () => {
         openConfirm(
-          'Сбросить к исходным?',
+          'Сбросить базу?',
           'Все ваши правки и добавленные шаблоны будут заменены на исходный набор из 20 сообщений.',
           () => {
             state = JSON.parse(JSON.stringify(DEFAULT_DATA));
@@ -1651,11 +2106,19 @@
         );
       });
 
-      // Закрытие модалок по клику на фон
+      // Закрытие модалок по клику на фон или Escape
       [messageModal, tabModal, confirmModal].forEach(modal => {
         modal.addEventListener('click', (e) => {
           if (e.target === modal) modal.classList.remove('open');
         });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          messageModal.classList.remove('open');
+          tabModal.classList.remove('open');
+          confirmModal.classList.remove('open');
+        }
       });
 
       render();
